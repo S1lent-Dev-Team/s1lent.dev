@@ -2,98 +2,231 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
+  <meta name="cf-2fa-verify" content="0fb875614892373">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>S1lent.dev</title>
+  <title>S1lent — Entwicklerteam</title>
+  <meta name="description" content="S1lent ist eine kleine, unabhängige Entwicklergruppe. Wir bauen Minecraft-Plugins, Discord-Bots und Tools — Open Source im Herzen.">
+  <meta property="og:title" content="S1lent — Entwicklerteam">
+  <meta property="og:description" content="Minecraft-Plugins, Discord-Bots und Tools. Open Source im Herzen.">
+  <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="static/favicon.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <canvas id="matrix-bg"></canvas>
-  <div class="header">
-    <div class="header-content">
-      <img src="static/logo.png" alt="S1lent Logo" class="header-logo">
-      <span class="header-title">S1lent</span>
-      <nav>
-        <a href="#about" class="nav-btn">Über</a>
-        <a href="#team" class="nav-btn">Team</a>
-        <a href="#projects" class="nav-btn">Projekte</a>
-        <a href="#contact" class="nav-btn">Kontakt</a>
-      </nav>
-    </div>
+<body id="top">
+
+  <!-- Background layers -->
+  <div class="bg-aurora" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
   </div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
 
-  <div class="main-content">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <section class="section" id="about">
-      <h2>Über uns</h2>
-      <p>
-        S1lent ist eine kleine, aktive Entwicklergruppe.<br>
-        Wir entwickeln Minecraft-Plugins, Discord-Bots und verschiedene Tools – immer offen für neue Ideen und Projekte.<br>
-        Uns verbindet Neugier, Spaß am Coden und der Wille, gemeinsam etwas auf die Beine zu stellen.
+  <!-- Floating nav -->
+  <header class="nav-wrap">
+    <div class="nav" id="nav">
+      <a href="#top" class="brand">
+        <img src="static/logo.png" alt="S1lent Logo" class="brand-logo">
+        <span class="brand-name">S1lent</span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="#work" class="nav-link">Was wir machen</a>
+        <a href="#team" class="nav-link">Team</a>
+        <a href="#projects" class="nav-link">Projekte</a>
+        <a href="#contact" class="nav-link">Kontakt</a>
+      </nav>
+      <div class="nav-right">
+        <a href="https://uptime.s1lent.dev" target="_blank" rel="noopener" class="status-pill">
+          <span class="status-dot"></span> Status
+        </a>
+        <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="reveal hero-badge"><span class="status-dot"></span> Verfügbar für neue Projekte</div>
+      <h1 class="reveal hero-title" style="--d:.06s">
+        Wir bauen Dinge,<br>die <span class="grad">einfach funktionieren.</span>
+      </h1>
+      <p class="reveal hero-sub" style="--d:.12s">
+        S1lent ist eine kleine, unabhängige Entwicklergruppe. Wir entwickeln
+        Minecraft-Plugins, Discord-Bots und Tools — mit Liebe zum Detail
+        und Open Source im Herzen.
       </p>
+      <div class="reveal hero-cta" style="--d:.18s">
+        <a href="#projects" class="btn btn-primary">Projekte ansehen <i class="fas fa-arrow-right"></i></a>
+        <a href="https://github.com/S1lent-Dev-Team" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fab fa-github"></i> GitHub</a>
+      </div>
+
+      <div class="reveal hero-stats" style="--d:.24s">
+        <div class="hstat"><span class="hstat-num" data-count="3">3</span><span class="hstat-label">Entwickler</span></div>
+        <div class="hstat-sep"></div>
+        <div class="hstat"><span class="hstat-num" id="repo-count">—</span><span class="hstat-label">Repositories</span></div>
+        <div class="hstat-sep"></div>
+        <div class="hstat"><span class="hstat-num">100<span class="unit">%</span></span><span class="hstat-label">Open Source</span></div>
+      </div>
+
+      <!-- tech marquee -->
+      <div class="reveal marquee" style="--d:.3s" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Java</span><span>·</span><span>Kotlin</span><span>·</span><span>TypeScript</span><span>·</span>
+          <span>Python</span><span>·</span><span>Paper / Spigot</span><span>·</span><span>discord.js</span><span>·</span>
+          <span>Node.js</span><span>·</span><span>React</span><span>·</span>
+          <span>Java</span><span>·</span><span>Kotlin</span><span>·</span><span>TypeScript</span><span>·</span>
+          <span>Python</span><span>·</span><span>Paper / Spigot</span><span>·</span><span>discord.js</span><span>·</span>
+          <span>Node.js</span><span>·</span><span>React</span><span>·</span>
+        </div>
+      </div>
     </section>
 
+    <!-- ===== WORK / BENTO ===== -->
+    <section class="section" id="work">
+      <div class="reveal sec-head">
+        <span class="sec-kicker"><span class="kdot"></span> Was wir machen</span>
+        <h2 class="sec-title">Vom Plugin bis zur Pipeline</h2>
+        <p class="sec-lead">Kleine Gruppe, breite Spielwiese. Wir bauen, was uns interessiert — und veröffentlichen es offen.</p>
+      </div>
+
+      <div class="bento">
+        <article class="reveal bento-card span-3 spot" style="--d:.04s">
+          <div class="bento-icon"><i class="fas fa-cube"></i></div>
+          <h3>Minecraft-Plugins</h3>
+          <p>Performante Server-Erweiterungen, eigene Spielmechaniken und Custom-Features in Java &amp; Kotlin auf Paper / Spigot.</p>
+        </article>
+
+        <article class="reveal bento-card span-3 spot" style="--d:.1s">
+          <div class="bento-icon"><i class="fab fa-discord"></i></div>
+          <h3>Discord-Bots</h3>
+          <p>Automation, Moderation und Community-Tools — von kleinen Helfern bis zu komplexen Bots mit eigener API.</p>
+        </article>
+
+        <article class="reveal bento-card span-2 spot" style="--d:.04s">
+          <div class="bento-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+          <h3>Tools &amp; Automation</h3>
+          <p>Skripte, Utilities und APIs, die Arbeit abnehmen.</p>
+        </article>
+
+        <article class="reveal bento-card span-4 wide spot" style="--d:.1s">
+          <div class="bento-icon"><i class="fas fa-code-branch"></i></div>
+          <h3>Open Source first</h3>
+          <p>Was wir bauen, teilen wir. Code zum Anschauen, Lernen und Mitmachen — transparent auf GitHub.</p>
+          <a href="https://github.com/S1lent-Dev-Team" target="_blank" rel="noopener" class="inline-link">Zur Organisation <i class="fas fa-arrow-right"></i></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== TEAM ===== -->
     <section class="section" id="team">
-      <h2>Team</h2>
-      <div class="team-grid center-team">
-        <div class="team-card">
-          <img src="static/cellum_logo.png" alt="Cellum Avatar" class="team-avatar">
-          <div class="team-name">
-            <a href="https://cellum.s1lent.dev" target="_blank" class="team-name-link">Cellum</a>
+      <div class="reveal sec-head">
+        <span class="sec-kicker"><span class="kdot"></span> Team</span>
+        <h2 class="sec-title">Die Köpfe dahinter</h2>
+        <p class="sec-lead">Drei Entwickler, ein gemeinsamer Nenner: Neugier und Spaß am Coden.</p>
+      </div>
+
+      <div class="team-grid">
+        <article class="reveal team-card spot" style="--d:.04s">
+          <div class="avatar-ring">
+            <img src="static/cellum_logo.png" alt="Cellum" class="team-avatar">
           </div>
-          <div class="team-role">Gründer</div>
+          <h3 class="team-name"><a href="https://cellum.s1lent.dev" target="_blank" rel="noopener">Cellum</a></h3>
+          <span class="team-role">Gründer</span>
           <div class="team-socials">
-            <a href="https://github.com/c377um" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://discord.com/users/620560074422747146" target="_blank" title="Discord"><i class="fab fa-discord"></i></a>
+            <a href="https://github.com/c377um" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://discord.com/users/620560074422747146" target="_blank" rel="noopener" aria-label="Discord"><i class="fab fa-discord"></i></a>
           </div>
-        </div>
-        <div class="team-card">
-          <img src="static/moon_logo.png" alt="Moonfallen Avatar" class="team-avatar">
-          <div class="team-name">Moonfallen</div>
-          <div class="team-role">Programmierer</div>
+        </article>
+
+        <article class="reveal team-card spot" style="--d:.12s">
+          <div class="avatar-ring">
+            <img src="static/moon_logo.png" alt="Moonfallen" class="team-avatar">
+          </div>
+          <h3 class="team-name"><a href="https://moon.s1lent.dev" target="_blank" rel="noopener">Moonfallen</a></h3>
+          <span class="team-role">Mitgründer</span>
           <div class="team-socials">
-            <a href="https://github.com/Moonfxllxn" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://discord.com/users/752592909848674395" target="_blank" title="Discord"><i class="fab fa-discord"></i></a>
+            <a href="https://github.com/Moonfxllxn" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://discord.com/users/752592909848674395" target="_blank" rel="noopener" aria-label="Discord"><i class="fab fa-discord"></i></a>
           </div>
-        </div>
-        <div class="team-card">
-          <img src="static/ender_logo.png" alt="es46 Avatar" class="team-avatar">
-          <div class="team-name">es46</div>
-          <div class="team-role">Programmierer</div>
+        </article>
+
+        <article class="reveal team-card spot" style="--d:.2s">
+          <div class="avatar-ring">
+            <img src="static/ender_logo.png" alt="es46" class="team-avatar">
+          </div>
+          <h3 class="team-name"><a href="https://es46.s1lent.dev" target="_blank" rel="noopener">es46</a></h3>
+          <span class="team-role">Programmierer</span>
           <div class="team-socials">
-            <a href="https://github.com/endersoul46" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://discord.com/users/560807975409942543" target="_blank" title="Discord"><i class="fab fa-discord"></i></a>
+            <a href="https://github.com/endersoul46" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://discord.com/users/560807975409942543" target="_blank" rel="noopener" aria-label="Discord"><i class="fab fa-discord"></i></a>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
+    <!-- ===== PROJECTS ===== -->
     <section class="section" id="projects">
-      <h2>Projekte</h2>
-      <div class="projects-grid" id="github-projects">
-        <div class="project-card">Lädt Projekte …</div>
+      <div class="reveal sec-head">
+        <span class="sec-kicker"><span class="kdot"></span> Projekte</span>
+        <h2 class="sec-title">Zuletzt aktualisiert</h2>
+        <p class="sec-lead">Live aus unserer GitHub-Organisation — die neuesten Repositories.</p>
       </div>
-      <div class="github-link">
-        <a href="https://github.com/S1lent-Dev-Team" target="_blank">
-          <i class="fab fa-github"></i> Alle Repositories auf GitHub
+
+      <div class="projects-grid" id="github-projects">
+        <div class="project-card skeleton"></div>
+        <div class="project-card skeleton"></div>
+        <div class="project-card skeleton"></div>
+        <div class="project-card skeleton"></div>
+      </div>
+
+      <div class="reveal projects-foot">
+        <a href="https://github.com/S1lent-Dev-Team" target="_blank" rel="noopener" class="btn btn-ghost">
+          <i class="fab fa-github"></i> Alle Repositories ansehen
         </a>
       </div>
     </section>
 
+    <!-- ===== CONTACT ===== -->
     <section class="section" id="contact">
-      <h2>Kontakt</h2>
-      <p>
-        Kontakt: <a href="mailto:kontakt@s1lent.dev" style="color:var(--accent);">kontakt@s1lent.dev</a><br>
-        Oder per Discord: <a href="https://discord.com/users/620560074422747146" style="color:var(--accent);"><i class="fab fa-discord"></i> c377um</a>
-      </p>
+      <div class="reveal contact-card spot">
+        <div class="contact-glow"></div>
+        <span class="sec-kicker"><span class="kdot"></span> Kontakt</span>
+        <h2 class="contact-title">Lust auf ein Projekt?</h2>
+        <p class="contact-lead">Eine Idee, eine Frage oder einfach nur Hallo sagen — wir freuen uns.</p>
+        <div class="contact-actions">
+          <a href="mailto:contact@cellum.dev" class="btn btn-primary"><i class="fas fa-envelope"></i> contact@cellum.dev</a>
+          <a href="https://discord.com/users/620560074422747146" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fab fa-discord"></i> c377um</a>
+        </div>
+      </div>
     </section>
 
-    <footer>
-      &copy; 2025 S1lent.dev &middot; Entwicklerteam
-    </footer>
-  </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="#top" class="brand">
+        <img src="static/logo.png" alt="S1lent Logo" class="brand-logo sm">
+        <span class="brand-name">S1lent</span>
+      </a>
+      <span class="footer-copy">&copy; 2026 S1lent.dev · mit <i class="fas fa-heart"></i> &amp; Koffein gebaut</span>
+      <div class="footer-socials">
+        <a href="https://github.com/S1lent-Dev-Team" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://uptime.s1lent.dev" target="_blank" rel="noopener" aria-label="Status"><i class="fas fa-signal"></i></a>
+      </div>
+    </div>
+  </footer>
+
   <script src="script.js"></script>
 </body>
 </html>
